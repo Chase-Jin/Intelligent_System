@@ -1,0 +1,27 @@
+const { _electron: electron } = require('playwright');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const project=path.resolve(__dirname, '..');
+process.chdir(project);
+const root=project;
+require('node:fs').mkdirSync('work', { recursive: true });
+let app;
+(async()=>{
+ const config=await fs.mkdtemp(path.join(root,'work/electron-config-')); const cache=await fs.mkdtemp(path.join(root,'work/electron-cache-'));
+ const nativePath=path.resolve('work/native-report.json');
+ const fixturePath=path.resolve('work/native-import.py');await fs.writeFile(fixturePath,'import torch\nmodel = torch.nn.GRU(28, 256)');
+ app=await electron.launch({executablePath:process.env.NEUROSCOPE_PACKAGED_PATH || require(path.join(project,'node_modules/electron')),args:[...(process.env.NEUROSCOPE_PACKAGED_PATH ? [] : [project]),'--no-sandbox'],env:{...process.env,XDG_CONFIG_HOME:config,XDG_CACHE_HOME:cache},timeout:30000});
+ const window=await app.firstWindow();const errors=[];window.on('pageerror',e=>errors.push(e.message));
+ await window.locator('.model-card').first().waitFor();assert.equal(await window.locator('.model-card').count(),18);
+ assert.equal(await window.evaluate(()=>typeof window.require),'undefined');assert.equal(await window.evaluate(()=>window.neuroscope.platform),'linux');
+ await window.getByRole('button',{name:'查看 LeNet 详情',exact:true}).click();await window.getByRole('button',{name:'源代码',exact:true}).click();await window.locator('.code-view').getByText('import torch',{exact:true}).waitFor();await window.keyboard.press('Escape');
+ await app.evaluate(({dialog},{nativePath,fixturePath})=>{dialog.showSaveDialog=async()=>({canceled:false,filePath:nativePath});dialog.showOpenDialog=async()=>({canceled:false,filePaths:[fixturePath]})},{nativePath,fixturePath});
+ await window.getByRole('button',{name:'导入模型',exact:true}).click();await window.getByRole('button',{name:'选择本地文件',exact:true}).click();await window.getByRole('button',{name:'查看 native-import 详情',exact:true}).waitFor();
+ await window.getByRole('button',{name:/对比工作台/}).first().click();await window.getByRole('button',{name:'导出报告'}).click();await window.getByRole('button',{name:'JSON · 完整结构配置'}).click();await window.getByText('对比报告已导出',{exact:true}).waitFor();
+ const report=JSON.parse(await fs.readFile(nativePath,'utf8'));assert.equal(report.models.length,2);
+ const security=await app.evaluate(({BrowserWindow})=>{const p=BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences();return {sandbox:p.sandbox,contextIsolation:p.contextIsolation,nodeIntegration:p.nodeIntegration}});
+ assert.deepEqual(security,{sandbox:true,contextIsolation:true,nodeIntegration:false});assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({electronVersion:await app.evaluate(()=>process.versions.electron),cards:19,sourceLoaded:true,nativeImport:true,nativeSave:true,security,errors},null,2));
+ await fs.writeFile('work/electron-results.json',JSON.stringify({electronVersion:await app.evaluate(()=>process.versions.electron),sourceLoaded:true,nativeImport:true,nativeSave:true,security,errors},null,2));
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(app)await app.close()});

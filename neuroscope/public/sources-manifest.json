@@ -1,0 +1,113 @@
+{
+  "description": "Original attachment hashes; extracted sources contain code and saved plain-text outputs only.",
+  "files": [
+    {
+      "filename": "ch10_train_transformer.ipynb",
+      "sha256": "50f9b54ee5c812f2dcececd616e9dce1e4e82cfb0e4dfe6b44a5a0cd78518f4c",
+      "bytes": 246609,
+      "extracted": "ch10_train_transformer.json"
+    },
+    {
+      "filename": "ch7_train_LeNet.ipynb",
+      "sha256": "8fcddf76b855329ab1467c71897e4bd9df499a86ef62d74ddddae38b9fc52879",
+      "bytes": 41009,
+      "extracted": "ch7_train_LeNet.json"
+    },
+    {
+      "filename": "ch7_train_alex_net.ipynb",
+      "sha256": "fd231fd9ae40257797452b0017af4b056ce5d441d4e50880d956fad8cb10d8af",
+      "bytes": 38668,
+      "extracted": "ch7_train_alex_net.json"
+    },
+    {
+      "filename": "ch7_train_batchNorm.ipynb",
+      "sha256": "2f6bc0ab9aec8d7ef48d7176bafe651871cc5101b2ba8797924beba808e9f84d",
+      "bytes": 40813,
+      "extracted": "ch7_train_batchNorm.json"
+    },
+    {
+      "filename": "ch7_train_denseNet.ipynb",
+      "sha256": "2edaf275d3bf60998dc928272185d333ecb33c44f35e25d078b30bb60f2fd851",
+      "bytes": 38002,
+      "extracted": "ch7_train_denseNet.json"
+    },
+    {
+      "filename": "ch7_train_googLeNet.ipynb",
+      "sha256": "e3cce6f1cc6d96b379dc9e97acc68ea5ad9ad22812614d19960705c540edac89",
+      "bytes": 41063,
+      "extracted": "ch7_train_googLeNet.json"
+    },
+    {
+      "filename": "ch7_train_nin.ipynb",
+      "sha256": "1d71204dafb2f6b99bb8b6283f61f2af0f6e069b448729d6f4dbfd3824161fc3",
+      "bytes": 39179,
+      "extracted": "ch7_train_nin.json"
+    },
+    {
+      "filename": "ch7_train_resNet.ipynb",
+      "sha256": "2dac4fb54f29163a32430962440fcbdaba48e0b4e665facc0e4431cb77683eb4",
+      "bytes": 40138,
+      "extracted": "ch7_train_resNet.json"
+    },
+    {
+      "filename": "ch7_train_vgg.ipynb",
+      "sha256": "c144ecd562b042bac2829b4c9a41c11b040858ab22ac8ecae2906d32bccf6f3a",
+      "bytes": 39463,
+      "extracted": "ch7_train_vgg.json"
+    },
+    {
+      "filename": "ch8_train_rnn.ipynb",
+      "sha256": "c56647fdabe55934ebc63e98c1be016bec163e7d6cb3781603a3b4cbb51280fe",
+      "bytes": 78740,
+      "extracted": "ch8_train_rnn.json"
+    },
+    {
+      "filename": "ch9_train_deepRnn.ipynb",
+      "sha256": "e20acd8ea4699821b5a98ef9826b323340cec74a71dd79edaf04c8221f5edc58",
+      "bytes": 30238,
+      "extracted": "ch9_train_deepRnn.json"
+    },
+    {
+      "filename": "ch9_train_gru.ipynb",
+      "sha256": "48b5c04692eb4e82a771ab22a347a83953b1e444d48dd01028d4992d673b05fb",
+      "bytes": 31896,
+      "extracted": "ch9_train_gru.json"
+    },
+    {
+      "filename": "ch9_train_gru_api.ipynb",
+      "sha256": "9772a6a699a912362c547683ad61840496c424a76f1199abef21c0e31f6bba39",
+      "bytes": 30205,
+      "extracted": "ch9_train_gru_api.json"
+    },
+    {
+      "filename": "ch9_train_lstm.ipynb",
+      "sha256": "8c5e641707e77cb100ed26815923f6b0a7925b179e9534112bf6b5d401caa802",
+      "bytes": 32208,
+      "extracted": "ch9_train_lstm.json"
+    },
+    {
+      "filename": "ch9_train_lstm_api.ipynb",
+      "sha256": "ea2059e8e61dd91836ac97581fbf76a1f42ec98125b599de99536eb681ce9f8e",
+      "bytes": 30191,
+      "extracted": "ch9_train_lstm_api.json"
+    },
+    {
+      "filename": "cora_gnn.py",
+      "sha256": "a9c182558e36ed82f4bc4d9b3a7f273e9b5b7bae048592942cb94c2a4dce3565",
+      "bytes": 1595,
+      "extracted": "cora_gnn.json"
+    },
+    {
+      "filename": "cora_gnn_edge.py",
+      "sha256": "fd0c52c76e67d474ef1fcfbd72ef3cc2da3fc3c303ced89e5011e6b50f7e917b",
+      "bytes": 2853,
+      "extracted": "cora_gnn_edge.json"
+    },
+    {
+      "filename": "cora_gnn_enzymes.py",
+      "sha256": "45853d2c4f09189a6c619c15d2a5b46d3bdabeb9ee1d69a25552987c31511e7e",
+      "bytes": 2168,
+      "extracted": "cora_gnn_enzymes.json"
+    }
+  ]
+}

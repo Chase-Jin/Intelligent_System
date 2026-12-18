@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14",
+  "unitTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "browser": {
+    "passed": [
+      "分类筛选、搜索、空状态",
+      "详情、真实日志、源代码、Esc 关闭",
+      "四模型上限、指标图、差异筛选、JSON/CSV 下载",
+      "训练列表、收藏及笔记刷新持久化",
+      "Worker 导入、IndexedDB 持久化、无代码执行、损坏文件提示",
+      "项目名称自定义及持久化",
+      "列表视图、1024/768/390px 布局、移动导航"
+    ],
+    "consoleErrors": []
+  },
+  "electron": {
+    "electronVersion": "45.7.0",
+    "sourceLoaded": true,
+    "nativeImport": true,
+    "nativeSave": true,
+    "security": {
+      "sandbox": true,
+      "contextIsolation": true,
+      "nodeIntegration": false
+    },
+    "errors": []
+  },
+  "linuxDirectoryPackage": "Built and launched; source loading, worker import and native save passed.",
+  "platformLimits": "Windows and macOS configured but not tested on native hosts."
+}
